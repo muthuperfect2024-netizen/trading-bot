@@ -1,0 +1,68 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Ultimate 11-in-1 Pro Trading Terminal — ETF & Bonds Ledger</title>
+<style>
+  body { font-family: 'Segoe UI', sans-serif; background: #0f172a; color: #f8fafc; margin: 20px; }
+  h2 { color: #38bdf8; margin-bottom: 5px; }
+  .sub { color: #94a3b8; font-size: 13px; margin-bottom: 18px; }
+  table { width: 100%; border-collapse: collapse; background: #1e293b; border-radius: 8px; overflow: hidden; }
+  th { background: #1d4ed8; color: #fff; text-align: left; padding: 12px 10px; font-size: 13px; }
+  td { padding: 10px; border-bottom: 1px solid #334155; font-size: 13px; }
+  .badge-etf { background: #0284c7; color: #fff; padding: 3px 8px; border-radius: 4px; font-weight: 600; font-size: 11px; }
+  .badge-bond { background: #059669; color: #fff; padding: 3px 8px; border-radius: 4px; font-weight: 600; font-size: 11px; }
+  .badge-stock { background: #475569; color: #fff; padding: 3px 8px; border-radius: 4px; font-weight: 600; font-size: 11px; }
+  .pos { color: #4ade80; font-weight: bold; }
+</style>
+</head>
+<body>
+  <h2>Paper Trading Report (Stocks, ETF &amp; Bonds)</h2>
+  <div class="sub">Auto-Synced Background Ledger &bull; Refreshes every 5 seconds</div>
+  <table>
+    <thead>
+      <tr>
+        <th>Invest Date</th>
+        <th>Stock / Ticker</th>
+        <th>ETF &amp; Bonds</th>
+        <th>Entry Price</th>
+        <th>Qty</th>
+        <th>Stop Loss</th>
+        <th>Target</th>
+        <th>Current Price</th>
+        <th>Status</th>
+        <th>Profit / Loss</th>
+      </tr>
+    </thead>
+    <tbody id="ledger-body"></tbody>
+  </table>
+<script>
+async function loadLedger() {
+  try {
+    const res = await fetch('paper_trades.json?_=' + Date.now());
+    const rows = await res.json();
+    const tbody = document.getElementById('ledger-body');
+    tbody.innerHTML = rows.map(r => {
+      let badgeClass = 'badge-stock';
+      if (r.asset_type.includes('ETF')) badgeClass = 'badge-etf';
+      if (r.asset_type.includes('BOND')) badgeClass = 'badge-bond';
+      return <tr>
+        <td></td>
+        <td><strong></strong></td>
+        <td><span class=""></span></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td class="pos">+</td>
+      </tr>;
+    }).join('');
+  } catch (e) { console.error(e); }
+}
+loadLedger();
+setInterval(loadLedger, 5000);
+</script>
+</body>
+</html>

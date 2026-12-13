@@ -1,0 +1,52 @@
+[
+  {
+    "date": "2026-12-13",
+    "ticker": "LIQUIDBEES.NS",
+    "name": "Nippon Overnight Liquid ETF",
+    "entry": 1000.01,
+    "qty": 25,
+    "current": 1000.55,
+    "yield_rate": "6.45% p.a.",
+    "pnl": "+13.50"
+  },
+  {
+    "date": "2026-12-13",
+    "ticker": "GILT5YBEES.NS",
+    "name": "Nippon 5-Yr G-Sec Bond ETF",
+    "entry": 58.1,
+    "qty": 150,
+    "current": 58.65,
+    "yield_rate": "6.85% p.a.",
+    "pnl": "+82.50"
+  },
+  {
+    "date": "2026-12-13",
+    "ticker": "EBBETF0430.NS",
+    "name": "Bharat Bond ETF Apr 2030",
+    "entry": 1412.0,
+    "qty": 10,
+    "current": 1419.8,
+    "yield_rate": "7.25% YTM",
+    "pnl": "+78.00"
+  },
+  {
+    "date": "2026-12-13",
+    "ticker": "TLT",
+    "name": "iShares 20+ Yr US Treasury",
+    "entry": 91.2,
+    "qty": 20,
+    "current": 92.15,
+    "yield_rate": "4.45% Yield",
+    "pnl": "+19.00"
+  },
+  {
+    "date": "2026-12-13",
+    "ticker": "SGOV",
+    "name": "iShares 0-3 Month US T-Bill",
+    "entry": 100.35,
+    "qty": 15,
+    "current": 100.68,
+    "yield_rate": "4.60% Yield",
+    "pnl": "+4.95"
+  }
+]

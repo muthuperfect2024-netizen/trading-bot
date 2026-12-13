@@ -1,0 +1,32 @@
+[
+  {
+    "symbol": "TCS.BO",
+    "entry": 2660.0,
+    "qty": 7,
+    "sl": 2620.1,
+    "target": 2689.26,
+    "time": "23:00:35",
+    "date": "2026-12-08",
+    "invested_amount": 18620.0
+  },
+  {
+    "symbol": "TCS.NS",
+    "entry": 2658.0,
+    "qty": 6,
+    "sl": 2618.13,
+    "target": 2687.24,
+    "time": "23:00:35",
+    "date": "2026-12-08",
+    "invested_amount": 15948.0
+  },
+  {
+    "symbol": "TECHM.NS",
+    "entry": 962.0,
+    "qty": 13,
+    "sl": 947.57,
+    "target": 972.58,
+    "time": "23:00:35",
+    "date": "2026-12-08",
+    "invested_amount": 12506.0
+  }
+]

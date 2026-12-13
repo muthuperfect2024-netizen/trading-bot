@@ -1,0 +1,11 @@
+{
+    "india_capital_inr":  100000,
+    "us_capital_usd":  10000,
+    "risk_per_trade_pct":  1.0,
+    "stop_loss_pct":  2.0,
+    "target_pct":  4.0,
+    "sec_user_agent":  "TraderUser trader@example.com",
+    "telegram_bot_token":  "",
+    "telegram_chat_id":  "",
+    "ntfy_topic":  "Start_Trading_Bot0526"
+}

@@ -1,0 +1,47 @@
+[
+  {
+    "date": "2026-12-13",
+    "ticker": "NIFTYBEES.NS",
+    "name": "Nippon Nifty 50 ETF",
+    "entry": 268.4,
+    "qty": 50,
+    "current": 271.1,
+    "pnl": "+135.00"
+  },
+  {
+    "date": "2026-12-13",
+    "ticker": "BANKBEES.NS",
+    "name": "Nippon Nifty Bank ETF",
+    "entry": 518.0,
+    "qty": 20,
+    "current": 523.5,
+    "pnl": "+110.00"
+  },
+  {
+    "date": "2026-12-13",
+    "ticker": "GOLDBEES.NS",
+    "name": "Nippon India Gold ETF",
+    "entry": 64.2,
+    "qty": 200,
+    "current": 65.05,
+    "pnl": "+170.00"
+  },
+  {
+    "date": "2026-12-13",
+    "ticker": "SILVERBEES.NS",
+    "name": "Nippon India Silver ETF",
+    "entry": 88.5,
+    "qty": 100,
+    "current": 89.9,
+    "pnl": "+140.00"
+  },
+  {
+    "date": "2026-12-13",
+    "ticker": "SPY",
+    "name": "SPDR S&P 500 ETF (US)",
+    "entry": 598.2,
+    "qty": 5,
+    "current": 602.4,
+    "pnl": "+21.00"
+  }
+]

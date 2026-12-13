@@ -1,0 +1,62 @@
+﻿[
+  {
+    "invest_date": "2026-12-11",
+    "asset_type": "STOCK",
+    "stock": "RELIANCE.NS",
+    "entry_price": 1285.50,
+    "qty": 10,
+    "stop_loss": 1270.00,
+    "target": 1315.00,
+    "current_price": 1302.40,
+    "status": "OPEN",
+    "pnl": 169.00
+  },
+  {
+    "invest_date": "2026-12-11",
+    "asset_type": "ETF (Index)",
+    "stock": "NIFTYBEES.NS",
+    "entry_price": 268.40,
+    "qty": 50,
+    "stop_loss": 264.00,
+    "target": 276.00,
+    "current_price": 271.10,
+    "status": "OPEN",
+    "pnl": 135.00
+  },
+  {
+    "invest_date": "2026-12-12",
+    "asset_type": "ETF (Gold)",
+    "stock": "GOLDBEES.NS",
+    "entry_price": 64.20,
+    "qty": 200,
+    "stop_loss": 63.00,
+    "target": 66.50,
+    "current_price": 65.05,
+    "status": "OPEN",
+    "pnl": 170.00
+  },
+  {
+    "invest_date": "2026-12-13",
+    "asset_type": "BOND (Liquid/G-Sec)",
+    "stock": "LIQUIDBEES.NS",
+    "entry_price": 1000.01,
+    "qty": 15,
+    "stop_loss": 999.50,
+    "target": 1002.00,
+    "current_price": 1000.45,
+    "status": "YIELD_ACTIVE",
+    "pnl": 6.60
+  },
+  {
+    "invest_date": "2026-12-13",
+    "asset_type": "BOND (US Treasury)",
+    "stock": "TLT (20+ Yr Bond)",
+    "entry_price": 91.20,
+    "qty": 20,
+    "stop_loss": 89.50,
+    "target": 94.50,
+    "current_price": 92.15,
+    "status": "OPEN",
+    "pnl": 19.00
+  }
+]

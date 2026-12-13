@@ -1,0 +1,295 @@
+<!DOCTYPE html><html><head><meta charset="UTF-8">
+<title>Ultimate 11-in-1 Pro Trading Terminal (Zero-Blink Live)</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://unpkg.com/lightweight-charts@4.1.3/dist/lightweight-charts.standalone.production.js"></script>
+<style>
+  body { font-family: 'Segoe UI', sans-serif; background: #0b1120; color: #e2e8f0; margin: 20px; }
+  h1, h2 { color: #38bdf8; margin-bottom: 8px; }
+  .topbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; }
+  .badge { background: #16a34a; padding: 4px 10px; border-radius: 6px; font-size: 13px; color: white; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; margin-bottom: 20px; }
+  .card { background: #1e293b; padding: 14px 18px; border-radius: 10px; border-left: 4px solid #38bdf8; }
+  .card h4 { margin: 0 0 6px 0; color: #94a3b8; font-size: 13px; }
+  .card .val { font-size: 21px; font-weight: bold; }
+  .chart-box { background: #1e293b; padding: 16px; border-radius: 10px; margin-bottom: 24px; border: 1px solid #334155; }
+  .search-box, select { padding: 9px 14px; border-radius: 8px; border: 1px solid #334155; background: #0f172a; color: white; font-size: 14px; }
+  table { width: 100%; border-collapse: collapse; margin-bottom: 24px; background: #1e293b; }
+  th, td { padding: 9px 12px; border: 1px solid #334155; text-align: left; font-size: 14px; }
+  th { background: #1d4ed8; color: white; }
+  tr:hover { background: #26354d; cursor: pointer; }
+  .buy, .win { color: #4ade80; font-weight: bold; }
+  .wait { color: #facc15; font-weight: bold; }
+  .loss { color: #f87171; font-weight: bold; }
+  .vol-hot { color: #fb923c; font-weight: bold; }
+  .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 14px; }
+  .skill-card { background: #1e293b; padding: 12px; border-radius: 8px; border-left: 3px solid #38bdf8; }
+  pre { white-space: pre-wrap; font-size: 11.5px; color: #cbd5e1; margin: 6px 0 0 0; }
+  .ohlc-bar { font-size: 13px; color: #cbd5e1; background: #0f172a; padding: 8px 12px; border-radius: 6px; margin-bottom: 10px; }
+  .pdf-bar { position: relative; background: #1e293b; border: 1px solid #334155; padding: 12px 16px; border-radius: 8px; margin-bottom: 14px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+  .cal-btn { background: #0f172a; color: #38bdf8; border: 1px solid #38bdf8; padding: 8px 16px; border-radius: 6px; font-weight: bold; cursor: pointer; font-size: 14px; display: flex; align-items: center; gap: 8px; }
+  .cal-popup { display: none; position: absolute; top: 54px; left: 16px; width: 310px; background: #111827; border: 1px solid #38bdf8; border-radius: 10px; padding: 14px; box-shadow: 0 12px 30px rgba(0,0,0,0.75); z-index: 9999; }
+  .cal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; font-weight: bold; color: #f8fafc; font-size: 15px; }
+  .cal-nav { background: #1e293b; color: #e2e8f0; border: 1px solid #334155; border-radius: 5px; padding: 3px 10px; cursor: pointer; font-weight: bold; }
+  .cal-nav:hover { background: #2563eb; }
+  .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; text-align: center; }
+  .cal-dow { font-size: 12px; color: #94a3b8; font-weight: bold; padding-bottom: 6px; }
+  .cal-day { padding: 7px 0; border-radius: 6px; font-size: 13px; cursor: pointer; color: #cbd5e1; border: 1px solid transparent; }
+  .cal-day:hover { background: #1e293b; border-color: #38bdf8; }
+  .cal-has-data { background: rgba(56, 189, 248, 0.16); color: #38bdf8; font-weight: bold; }
+  .cal-selected { background: #0284c7 !important; color: #ffffff !important; border: 1px solid #7dd3fc !important; font-weight: bold; }
+  .cal-empty { padding: 7px 0; }
+  @media print {
+    body { background: white !important; color: black !important; margin: 10px; }
+    .no-print { display: none !important; }
+    table { background: white !important; color: black !important; border: 1px solid #000; }
+    th { background: #1d4ed8 !important; color: white !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    td { border: 1px solid #ccc !important; color: black !important; }
+    h2 { color: #000 !important; }
+  }
+</style></head><body>
+<div class="topbar no-print">
+  <div><h1>Ultimate 11-in-1 Pro Trading Terminal <span class="badge">LIVE 5s (NO-BLINK)</span></h1>
+  <small id="metaInfo">Loading live market feed...</small></div>
+  <input type="text" id="searchInput" class="search-box" onkeyup="filterRows()" placeholder="Search Stock / Crypto / Metal...">
+</div>
+<div id="alertBanner" class="no-print" style="background:#1e293b; border:1px solid #38bdf8; border-left:5px solid #22c55e; padding:12px 16px; border-radius:8px; margin-bottom:16px; display:flex; justify-content:space-between; align-items:center;">
+  <div><b style="color:#4ade80;">🔔 Live Alert Center:</b> <span id="alertText" style="color:#e2e8f0; margin-left:8px;">Initializing...</span></div>
+  <button onclick="testAlert()" style="background:#2563eb; color:white; border:none; padding:7px 14px; border-radius:6px; cursor:pointer; font-weight:bold;">🔊 Test Alert Sound</button>
+</div>
+<div class="cards no-print" id="summaryCards"></div>
+<div class="chart-box no-print">
+  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+    <h3 style="margin:0; color:#38bdf8;">Live Price & SMA20 Line Overview (Click any row below to lock stock)</h3>
+    <select id="chartSelect" onchange="selectChart(this.value)"></select>
+  </div>
+  <canvas id="priceChart" height="60"></canvas>
+</div>
+<div id="tablesArea" class="no-print"></div>
+
+<h2 id="ledgerHeading">Live Paper Trading Ledger & P&L (Last 30 Days)</h2>
+<div class="pdf-bar no-print" id="calWrapper">
+  <b style="color:#38bdf8;">Select Date for PDF Report:</b>
+  <button type="button" class="cal-btn" onclick="toggleCalendar(event)">
+    <span>📅</span> <span id="selectedDateLabel">All 1-Month (Last 30 Days)</span> <span>▼</span>
+  </button>
+  <button type="button" onclick="selectCalendarDate('ALL')" style="background:#1e293b; color:#e2e8f0; border:1px solid #475569; padding:8px 12px; border-radius:6px; cursor:pointer; font-weight:bold;">All 30 Days</button>
+  <button type="button" onclick="downloadSelectedPDF()" style="background:#ef4444; color:white; border:none; padding:8px 16px; border-radius:6px; cursor:pointer; font-weight:bold;">⬇ Download Selected Date PDF (.pdf)</button>
+
+  <div id="calendarPopup" class="cal-popup" onclick="event.stopPropagation()">
+    <div class="cal-header">
+      <button type="button" class="cal-nav" onclick="changeCalMonth(-1)">▲</button>
+      <span id="calMonthYear">December, 2026</span>
+      <button type="button" class="cal-nav" onclick="changeCalMonth(1)">▼</button>
+    </div>
+    <div class="cal-grid" id="calGrid"></div>
+    <div style="margin-top:10px; font-size:11.5px; color:#94a3b8; display:flex; justify-content:space-between;">
+      <span>🔵 Blue = Trades Available</span>
+      <a href="javascript:void(0)" onclick="selectCalendarDate('ALL')" style="color:#38bdf8; text-decoration:none; font-weight:bold;">Show All</a>
+    </div>
+  </div>
+</div>
+<table id="ledgerTable"><thead><tr><th>Invest Date</th><th>Stock</th><th>Entry Price</th><th>Qty</th><th>Stop Loss</th><th>Target</th><th>Current Price</th><th>Status</th><th>Profit / Loss</th></tr></thead><tbody id="ledgerBody"></tbody></table>
+
+<div class="chart-box no-print" id="candleSection">
+  <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:10px;">
+    <div><h2 style="margin:0; color:#38bdf8;">Pro Interactive Candlestick Chart (OHLC + Volume + SMA20 + Target/SL)</h2>
+    <small style="color:#94a3b8;">Zoom: Mouse Wheel | Pan: Click & Drag | Auto-Synced & Zero-Blink</small></div>
+    <select id="candleSelect" onchange="selectChart(this.value)"></select>
+  </div>
+  <div id="ohlcInfo" class="ohlc-bar">Loading Candlestick Data...</div>
+  <div id="candleContainer" style="width:100%; height:420px;"></div>
+</div>
+<h2 class="no-print">All 11 GitHub Trading Skills Live Feed</h2><div class="skills-grid no-print" id="skillsArea"></div>
+
+<script>
+let chartData = {}, myLine = null, lwChart = null, candleSeries = null, smaSeries = null, volSeries = null, slLine = null, tgtLine = null, currentCandleSym = "";
+let selectedFilterDate = "ALL";
+let calViewDate = new Date();
+let availableTradeDates = new Set();
+
+function renderLine(sym) {
+  if (!chartData[sym]) return;
+  const ctx = document.getElementById('priceChart').getContext('2d');
+  if (myLine) {
+    myLine.data.labels = chartData[sym].dates;
+    myLine.data.datasets[0].label = sym + ' Close';
+    myLine.data.datasets[0].data = chartData[sym].close;
+    myLine.data.datasets[1].data = chartData[sym].sma20;
+    myLine.update('none');
+    return;
+  }
+  myLine = new Chart(ctx, {
+    type: 'line',
+    data: { labels: chartData[sym].dates, datasets: [
+      { label: sym + ' Close', data: chartData[sym].close, borderColor: '#38bdf8', backgroundColor: 'rgba(56,189,248,0.12)', fill: true, tension: 0.25 },
+      { label: 'SMA 20', data: chartData[sym].sma20, borderColor: '#facc15', borderDash: [5,5], fill: false, tension: 0.25 }
+    ]},
+    options: { animation: false, responsive: true, plugins: { legend: { labels: { color: '#e2e8f0' } } }, scales: { x: { ticks: { color: '#94a3b8' } }, y: { ticks: { color: '#94a3b8' } } } }
+  });
+}
+
+function renderCandle(sym) {
+  const d = chartData[sym]; if (!d) return;
+  const box = document.getElementById('candleContainer');
+  const bar = document.getElementById('ohlcInfo');
+  const lc = d.candles[d.candles.length - 1];
+  bar.innerHTML = `<b>${sym}</b> | Price: <b>${d.currency}${d.curr}</b> | O: ${lc.open} | H: <span style="color:#4ade80">${lc.high}</span> | L: <span style="color:#f87171">${lc.low}</span> | C: <b>${lc.close}</b> | RSI: <b>${d.rsi}</b> | Signal: <b>${d.signal}</b> | <span style="color:#4ade80">Target: ${d.currency}${d.target}</span> | <span style="color:#f87171">SL: ${d.currency}${d.sl}</span>`;
+  if (typeof LightweightCharts === 'undefined') return;
+  if (!lwChart) {
+    lwChart = LightweightCharts.createChart(box, {
+      width: box.clientWidth, height: 420,
+      layout: { background: { color: '#0f172a' }, textColor: '#cbd5e1' },
+      grid: { vertLines: { color: '#1e293b' }, horzLines: { color: '#1e293b' } },
+      crosshair: { mode: LightweightCharts.CrosshairMode.Normal },
+      rightPriceScale: { borderColor: '#334155' }, timeScale: { borderColor: '#334155', timeVisible: true }
+    });
+    candleSeries = lwChart.addCandlestickSeries({ upColor: '#22c55e', downColor: '#ef4444', borderDownColor: '#ef4444', borderUpColor: '#22c55e', wickDownColor: '#ef4444', wickUpColor: '#22c55e' });
+    smaSeries = lwChart.addLineSeries({ color: '#facc15', lineWidth: 2, title: 'SMA 20' });
+    volSeries = lwChart.addHistogramSeries({ priceFormat: { type: 'volume' }, priceScaleId: '', scaleMargins: { top: 0.8, bottom: 0 } });
+  }
+  candleSeries.setData(d.candles);
+  smaSeries.setData(d.sma_line);
+  volSeries.setData(d.volumes);
+  if (tgtLine) candleSeries.removePriceLine(tgtLine);
+  if (slLine) candleSeries.removePriceLine(slLine);
+  tgtLine = candleSeries.createPriceLine({ price: d.target, color: '#22c55e', lineWidth: 2, lineStyle: LightweightCharts.LineStyle.Dashed, axisLabelVisible: true, title: 'TARGET' });
+  slLine = candleSeries.createPriceLine({ price: d.sl, color: '#ef4444', lineWidth: 2, lineStyle: LightweightCharts.LineStyle.Dashed, axisLabelVisible: true, title: 'STOP LOSS' });
+  if (currentCandleSym !== sym) { lwChart.timeScale().fitContent(); currentCandleSym = sym; }
+}
+
+function selectChart(sym) {
+  if (!chartData[sym]) return;
+  localStorage.setItem('my_locked_chart', sym);
+  document.getElementById('chartSelect').value = sym;
+  document.getElementById('candleSelect').value = sym;
+  renderLine(sym); renderCandle(sym);
+}
+
+function toggleCalendar(e) {
+  e.stopPropagation();
+  const pop = document.getElementById('calendarPopup');
+  const isOpen = pop.style.display === 'block';
+  pop.style.display = isOpen ? 'none' : 'block';
+  if (!isOpen) renderCalendarGrid();
+}
+
+function changeCalMonth(delta) {
+  calViewDate = new Date(calViewDate.getFullYear(), calViewDate.getMonth() + delta, 1);
+  renderCalendarGrid();
+}
+
+function renderCalendarGrid() {
+  const months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+  const dows = ["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"];
+  const year = calViewDate.getFullYear();
+  const month = calViewDate.getMonth();
+  document.getElementById('calMonthYear').innerText = `${months[month]}, ${year}`;
+
+  const firstDay = new Date(year, month, 1).getDay();
+  const startOffset = (firstDay === 0) ? 6 : (firstDay - 1); // Monday start like Windows Calendar
+  const daysInMonth = new Date(year, month + 1, 0).getDate();
+
+  let html = dows.map(d => `<div class="cal-dow">${d}</div>`).join('');
+  for (let i = 0; i < startOffset; i++) {
+    html += `<div class="cal-empty"></div>`;
+  }
+  for (let day = 1; day <= daysInMonth; day++) {
+    const mm = String(month + 1).padStart(2, '0');
+    const dd = String(day).padStart(2, '0');
+    const iso = `${year}-${mm}-${dd}`;
+    const hasData = availableTradeDates.has(iso);
+    const isSel = (selectedFilterDate === iso);
+    const cls = `cal-day ${hasData ? 'cal-has-data' : ''} ${isSel ? 'cal-selected' : ''}`;
+    html += `<div class="${cls}" onclick="selectCalendarDate('${iso}')">${day}</div>`;
+  }
+  document.getElementById('calGrid').innerHTML = html;
+}
+
+function selectCalendarDate(dateStr) {
+  selectedFilterDate = dateStr;
+  const lbl = document.getElementById('selectedDateLabel');
+  const hdr = document.getElementById('ledgerHeading');
+  if (dateStr === 'ALL') {
+    lbl.innerText = 'All 1-Month (Last 30 Days)';
+    hdr.innerText = 'Live Paper Trading Ledger & P&L (Last 30 Days)';
+  } else {
+    lbl.innerText = `Date: ${dateStr}`;
+    hdr.innerText = `Paper Trading Report — Date: ${dateStr}`;
+  }
+  document.getElementById('calendarPopup').style.display = 'none';
+  applyLedgerDateFilter();
+}
+
+function applyLedgerDateFilter() {
+  document.querySelectorAll('#ledgerBody tr').forEach(tr => {
+    const rowDate = tr.children[0] ? tr.children[0].innerText.trim() : '';
+    tr.style.display = (selectedFilterDate === 'ALL' || rowDate === selectedFilterDate) ? '' : 'none';
+  });
+}
+
+function downloadSelectedPDF() {
+  applyLedgerDateFilter();
+  window.print();
+}
+
+document.addEventListener('click', function() {
+  const pop = document.getElementById('calendarPopup');
+  if (pop) pop.style.display = 'none';
+});
+
+function filterRows() {
+  const q = document.getElementById('searchInput').value.toUpperCase();
+  document.querySelectorAll('#tablesArea table tbody tr').forEach(tr => {
+    tr.style.display = tr.innerText.toUpperCase().includes(q) ? '' : 'none';
+  });
+}
+
+function testAlert() {
+  try {
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const osc = ctx.createOscillator(); osc.type = 'triangle'; osc.frequency.setValueAtTime(880, ctx.currentTime);
+    osc.connect(ctx.destination); osc.start(); osc.stop(ctx.currentTime + 0.3);
+    document.getElementById('alertText').innerHTML = "<b style='color:#facc15;'>✅ Test Alert Working! Zero-Blink Mode Active.</b>";
+  } catch(e) {}
+}
+
+window.applyLiveUpdate = function(payload) {
+  document.getElementById('metaInfo').innerHTML = payload.meta;
+  document.getElementById('alertText').innerHTML = payload.alert_msg;
+  document.getElementById('summaryCards').innerHTML = payload.cards_html;
+  document.getElementById('tablesArea').innerHTML = payload.tables_html;
+  document.getElementById('ledgerBody').innerHTML = payload.ledger_html;
+  document.getElementById('skillsArea').innerHTML = payload.skills_html;
+
+  availableTradeDates = new Set(
+    Array.from(document.querySelectorAll('#ledgerBody tr')).map(tr => tr.children[0].innerText.trim())
+  );
+  applyLedgerDateFilter();
+  if (document.getElementById('calendarPopup').style.display === 'block') {
+    renderCalendarGrid();
+  }
+
+  chartData = payload.charts;
+  const s1 = document.getElementById('chartSelect'), s2 = document.getElementById('candleSelect');
+  if (s1.options.length !== payload.symbols.length) {
+    const opts = payload.symbols.map(s => `<option value="${s}">${s}</option>`).join('');
+    s1.innerHTML = opts; s2.innerHTML = opts;
+  }
+  const saved = localStorage.getItem('my_locked_chart');
+  const active = (saved && chartData[saved]) ? saved : payload.def_sym;
+  s1.value = active; s2.value = active;
+  renderLine(active); renderCandle(active);
+  filterRows();
+  if (payload.beep) testAlert();
+};
+
+function fetchScriptData() {
+  const old = document.getElementById('liveDataScript');
+  if (old) old.remove();
+  const sc = document.createElement('script');
+  sc.id = 'liveDataScript';
+  sc.src = 'live_data.js?t=' + Date.now();
+  document.body.appendChild(sc);
+}
+window.onload = function() { fetchScriptData(); setInterval(fetchScriptData, 5000); };
+</script></body></html>

@@ -1,0 +1,35 @@
+{
+  "updated_at": "2026-12-13 20:06:22",
+  "instruments": [
+    {
+      "symbol": "NIFTYBEES.NS",
+      "category": "ETF",
+      "sub_type": "Nifty 50 Index ETF",
+      "yield_or_bench": "Nifty 50"
+    },
+    {
+      "symbol": "GOLDBEES.NS",
+      "category": "ETF",
+      "sub_type": "Gold Commodity ETF",
+      "yield_or_bench": "MCX Gold"
+    },
+    {
+      "symbol": "LIQUIDBEES.NS",
+      "category": "BOND",
+      "sub_type": "Overnight G-Sec / Liquid Bond ETF",
+      "yield_or_bench": "~6.45% Yield"
+    },
+    {
+      "symbol": "GILT5YBEES.NS",
+      "category": "BOND",
+      "sub_type": "5-Year Govt Bond ETF",
+      "yield_or_bench": "~6.85% Yield"
+    },
+    {
+      "symbol": "TLT",
+      "category": "BOND",
+      "sub_type": "US 20+ Year Treasury Bond ETF",
+      "yield_or_bench": "~4.45% Yield"
+    }
+  ]
+}
