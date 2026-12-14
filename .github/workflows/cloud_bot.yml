@@ -1,0 +1,28 @@
+name: 24x7 Cloud Trading Bot & Topic Scanner
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  run-bot:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: |
+          python market_feed.py
+          python topic_scanner.py
+          python topic_mapper.py
+          python topic_notifier.py
+      - run: |
+          git config user.name "TradingBotCloud"
+          git config user.email "bot@users.noreply.github.com"
+          git add terminal_state.json learned_topics.json active_strategy_rules.json notified_topics.json
+          git commit -m "Auto-update live market & video topics" || exit 0
+          git push
