@@ -322,4 +322,108 @@ function fetchScriptData() {
   document.body.appendChild(sc);
 }
 window.onload = function() { fetchScriptData(); setInterval(fetchScriptData, 5000); };
+<script>
+// 24/7 Cloud State Loader + Direct 5-Second Live Market & Varsity Auto-Updater
+(function () {
+  const SYMBOLS = [
+    "RELIANCE.NS","TCS.NS","HDFCBANK.NS","INFY.NS","ICICIBANK.NS","HCLTECH.NS","WIPRO.NS","LT.NS","SBIN.NS","BHARTIARTL.NS",
+    "RELIANCE.BO","TCS.BO","TATASTEEL.BO","SUNPHARMA.BO","ITC.BO",
+    "TRIDENT.NS","SUZLON.NS","IDEA.NS","YESBANK.NS","JPOWER.NS","UCOBANK.NS","SOUTHBANK.NS","IRB.NS","NHPC.NS","RENUKA.NS",
+    "NIFTYBEES.NS","BANKBEES.NS","GOLDBEES.NS","SILVERBEES.NS","ITBEES.NS","JUNIORBEES.NS","MID150BEES.NS","CPSEETF.NS","SPY","QQQ",
+    "LIQUIDBEES.NS","GILT5YBEES.NS","EBBETF0430.NS","EBBETF0431.NS","SDL26BEES.NS","LTGILTBEES.NS","TLT","IEF","SGOV","BND",
+    "BTC-USD","ETH-USD","SOL-USD","XRP-USD","BNB-USD","ADA-USD","DOGE-USD","AVAX-USD","LINK-USD","DOT-USD",
+    "GC=F","SI=F","HG=F","HINDCOPPER.NS","VEDL.NS","NATIONALUM.NS","TITAN.NS","KALYANKJIL.NS",
+    "NVDA","AAPL","MSFT","AMZN","GOOGL","META","TSLA","AMD","AVGO","NFLX"
+  ];
+
+  const badge = document.createElement("div");
+  badge.style.cssText = "position:fixed;bottom:12px;right:12px;background:#0f172a;color:#22c55e;border:1px solid #22c55e;padding:6px 12px;border-radius:8px;font-size:12px;font-family:monospace;z-index:9999;";
+  badge.innerText = "LIVE 5s FEED: Connecting...";
+  document.body.appendChild(badge);
+
+  // 1. Load initial cloud snapshot from terminal_state.json
+  async function loadCloudSnapshot() {
+    try {
+      const res = await fetch("terminal_state.json?t=" + Date.now(), { cache: "no-store" });
+      if (!res.ok) return;
+      const state = await res.json();
+      if (state && state.sections) {
+        Object.values(state.sections).flat().forEach(item => {
+          updateRowDOM(item.symbol, Number(item.price).toFixed(2), Number(item.change_pct).toFixed(2));
+        });
+      }
+    } catch (e) {}
+  }
+
+  function updateRowDOM(sym, priceStr, pctStr) {
+    document.querySelectorAll("tr, div, span, td").forEach(el => {
+      if (el.children.length === 0 && el.textContent.trim() === sym) {
+        const row = el.closest("tr") || el.parentElement;
+        if (row) {
+          const cells = row.querySelectorAll("td, span");
+          if (cells.length >= 3) {
+            cells[1].textContent = priceStr;
+            cells[2].textContent = (Number(pctStr) >= 0 ? "+" : "") + pctStr + "%";
+            cells[2].style.color = Number(pctStr) >= 0 ? "#22c55e" : "#ef4444";
+          }
+        }
+      }
+    });
+  }
+
+  // 2. Fetch live prices directly every 5 seconds
+  async function fetchLiveSymbol(sym) {
+    try {
+      const target = `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(sym)}?interval=1m&range=1d`;
+      const proxy = `https://api.allorigins.win/raw?url=${encodeURIComponent(target)}`;
+      const res = await fetch(proxy, { cache: "no-store" });
+      if (!res.ok) return null;
+      const data = await res.json();
+      const meta = data.chart.result[0].meta;
+      const price = Number(meta.regularMarketPrice || 0);
+      const prev = Number(meta.chartPreviousClose || price);
+      const pct = prev ? (((price - prev) / prev) * 100).toFixed(2) : "0.00";
+      return { sym, price: price.toFixed(2), pct };
+    } catch (e) {
+      return null;
+    }
+  }
+
+  let cursor = 0;
+  async function update5SecBatch() {
+    const batch = [];
+    for (let i = 0; i < 10; i++) {
+      batch.push(SYMBOLS[(cursor + i) % SYMBOLS.length]);
+    }
+    cursor = (cursor + 10) % SYMBOLS.length;
+
+    const results = await Promise.all(batch.map(fetchLiveSymbol));
+    let updatedCount = 0;
+
+    results.forEach(item => {
+      if (!item) return;
+      updatedCount++;
+      updateRowDOM(item.sym, item.price, item.pct);
+    });
+
+    const now = new Date().toLocaleTimeString();
+    badge.innerText = `LIVE 5s FEED ON | ${now} (${updatedCount}/10 updated)`;
+  }
+
+  // 3. Refresh Zerodha Varsity video topics every 60 seconds
+  async function refreshVarsityTopics() {
+    try {
+      const res = await fetch("learned_topics.json?t=" + Date.now(), { cache: "no-store" });
+      if (!res.ok) return;
+      window.LATEST_VARSITY_TOPICS = await res.json();
+    } catch (e) {}
+  }
+
+  loadCloudSnapshot();
+  update5SecBatch();
+  refreshVarsityTopics();
+  setInterval(update5SecBatch, 5000);
+  setInterval(refreshVarsityTopics, 60000);
+})();
+</script>
 </script></body></html>
