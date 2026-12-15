@@ -324,193 +324,47 @@ function fetchScriptData() {
 window.onload = function() { fetchScriptData(); setInterval(fetchScriptData, 5000); };
 </script>
 <script>
-// 24/7 Cloud Bridge -> Native window.renderTerminal(payload) + 5s Live Updater
+// Load Uploaded live_data.js Immediately + 5-Second Live Price Refresh
 (function () {
-  const ASSETS = [
-    { symbol: "IRFC.NS", cat: "nse", price: 79.45, chg: -1.12, vwap: 80.10, rsi: 48.2, target: 86.00, sl: 76.50, sig: "BUY" },
-    { symbol: "RELIANCE.NS", cat: "nse", price: 1271.00, chg: -0.99, vwap: 1265.92, rsi: 49.5, target: 1315.48, sl: 1245.58, sig: "BUY" },
-    { symbol: "TCS.NS", cat: "nse", price: 2630.00, chg: 0.59, vwap: 2619.48, rsi: 53.5, target: 2722.05, sl: 2577.40, sig: "STRONG BUY" },
-    { symbol: "HDFCBANK.NS", cat: "nse", price: 874.20, chg: -0.09, vwap: 870.70, rsi: 51.8, target: 904.80, sl: 856.72, sig: "BUY" },
-    { symbol: "INFY.NS", cat: "nse", price: 1164.10, chg: -2.11, vwap: 1159.44, rsi: 46.7, target: 1204.84, sl: 1140.82, sig: "BUY" },
-    { symbol: "ICICIBANK.NS", cat: "nse", price: 1667.50, chg: -0.65, vwap: 1660.83, rsi: 50.4, target: 1725.86, sl: 1634.15, sig: "BUY" },
-    { symbol: "LT.NS", cat: "nse", price: 4261.00, chg: 2.05, vwap: 4243.96, rsi: 57.1, target: 4410.13, sl: 4175.78, sig: "STRONG BUY" },
-    { symbol: "SBIN.NS", cat: "nse", price: 1119.40, chg: -0.68, vwap: 1114.92, rsi: 50.3, target: 1158.58, sl: 1097.01, sig: "BUY" },
-    { symbol: "BHARTIARTL.NS", cat: "nse", price: 2021.20, chg: 0.24, vwap: 2013.12, rsi: 52.6, target: 2091.94, sl: 1980.78, sig: "BUY" },
-    { symbol: "RELIANCE.BO", cat: "bse", price: 1270.40, chg: -0.85, vwap: 1266.10, rsi: 49.8, target: 1312.00, sl: 1245.00, sig: "BUY" },
-    { symbol: "TATASTEEL.BO", cat: "bse", price: 148.60, chg: 1.15, vwap: 147.20, rsi: 55.2, target: 154.00, sl: 145.50, sig: "STRONG BUY" },
-    { symbol: "SUZLON.NS", cat: "penny", price: 64.80, chg: 1.88, vwap: 63.90, rsi: 58.4, target: 69.00, sl: 62.50, sig: "STRONG BUY" },
-    { symbol: "YESBANK.NS", cat: "penny", price: 21.45, chg: 0.70, vwap: 21.20, rsi: 51.0, target: 23.00, sl: 20.60, sig: "BUY" },
-    { symbol: "BTC-USD", cat: "crypto", price: 98450.00, chg: 1.45, vwap: 97800.00, rsi: 59.2, target: 101500.00, sl: 96200.00, sig: "STRONG BUY" },
-    { symbol: "ETH-USD", cat: "crypto", price: 3680.50, chg: 0.92, vwap: 3655.00, rsi: 54.8, target: 3820.00, sl: 3590.00, sig: "BUY" },
-    { symbol: "SOL-USD", cat: "crypto", price: 224.80, chg: 2.35, vwap: 221.10, rsi: 61.0, target: 238.00, sl: 216.00, sig: "STRONG BUY" },
-    { symbol: "GC=F", cat: "commodities", price: 2685.40, chg: 0.69, vwap: 2674.00, rsi: 56.4, target: 2725.00, sl: 2655.00, sig: "STRONG BUY" },
-    { symbol: "SI=F", cat: "commodities", price: 31.45, chg: 0.84, vwap: 31.20, rsi: 54.1, target: 32.50, sl: 30.80, sig: "BUY" },
-    { symbol: "NVDA", cat: "us", price: 138.80, chg: 2.15, vwap: 137.10, rsi: 60.4, target: 145.00, sl: 134.50, sig: "STRONG BUY" },
-    { symbol: "AAPL", cat: "us", price: 246.50, chg: 0.65, vwap: 245.20, rsi: 54.9, target: 254.00, sl: 241.00, sig: "BUY" },
-    { symbol: "TSLA", cat: "us", price: 412.60, chg: 3.10, vwap: 406.50, rsi: 63.1, target: 435.00, sl: 398.00, sig: "STRONG BUY" }
-  ];
-
-  const LEDGER_DATA = [
-    { date: "2026-12-10", stock: "IRFC.NS", entry: 78.20, qty: 200, sl: 76.50, target: 86.00, current: 79.45, status: "OPEN", pnl: 250.00 },
-    { date: "2026-12-11", stock: "TCS.NS", entry: 2580.00, qty: 10, sl: 2550.00, target: 2722.05, current: 2630.00, status: "OPEN", pnl: 500.00 },
-    { date: "2026-12-12", stock: "LT.NS", entry: 4180.00, qty: 8, sl: 4120.00, target: 4410.13, current: 4261.00, status: "OPEN", pnl: 648.00 },
-    { date: "2026-12-13", stock: "GOLDBEES.NS", entry: 62.50, qty: 500, sl: 61.50, target: 67.20, current: 65.05, status: "OPEN", pnl: 1275.00 },
-    { date: "2026-12-14", stock: "RELIANCE.NS", entry: 1255.00, qty: 25, sl: 1240.00, target: 1315.48, current: 1271.00, status: "OPEN", pnl: 400.00 },
-    { date: "2026-12-15", stock: "NVDA", entry: 132.00, qty: 30, sl: 129.50, target: 145.00, current: 138.80, status: "OPEN", pnl: 204.00 }
-  ];
-
-  function buildPayload(assetList, ledgerList) {
-    const nowStr = new Date().toISOString().slice(0, 19).replace("T", " ");
-    const charts = {};
-    const dates = ["11-28","11-29","11-30","12-01","12-02","12-03","12-04","12-05","12-08","12-09","12-10","12-11","12-12","12-15"];
-    const mults = [0.975, 0.985, 1.015, 1.002, 0.990, 1.008, 1.012, 0.998, 1.005, 1.010, 1.004, 0.996, 1.002, 1.000];
-
-    assetList.forEach(a => {
-      const p = Number(a.price || 100);
-      const closes = mults.map(m => Number((p * m).toFixed(2)));
-      const sma20 = closes.map((v, i) => Number((v * (0.985 + i * 0.001)).toFixed(2)));
-      const ohlc = closes.map((c, i) => ({
-        date: dates[i],
-        open: Number((c * 0.996).toFixed(2)),
-        high: Number((c * 1.006).toFixed(2)),
-        low: Number((c * 0.992).toFixed(2)),
-        close: c,
-        volume: 150000 + i * 18000
-      }));
-      charts[a.symbol] = {
-        dates: dates,
-        closes: closes,
-        sma20: sma20,
-        ohlc: ohlc,
-        target: Number(a.target || p * 1.03),
-        sl: Number(a.sl || p * 0.98)
-      };
-    });
-
-    const skillsHtml = ["nse", "bse", "penny", "crypto", "commodities", "us"].map(cat => {
-      const titleMap = {
-        nse: "NSE Top 10 Stocks (Live)",
-        bse: "BSE Top Stocks (Live)",
-        penny: "Penny Stocks Top 10",
-        crypto: "Crypto Top 10 (24/7 Live)",
-        commodities: "Gold, Silver & Copper",
-        us: "US Market Top 10 Stocks"
-      };
-      const rows = assetList.filter(x => x.cat === cat);
-      return `<div class="card" style="background:#0f192b;border:1px solid #1e2d45;border-radius:8px;padding:14px;margin-bottom:16px;overflow-x:auto;">
-        <h3 style="color:#38bdf8;margin:0 0 10px 0;">${titleMap[cat]}</h3>
-        <table style="width:100%;border-collapse:collapse;font-size:13px;">
-          <thead>
-            <tr style="background:#1d4ed8;color:#fff;text-align:left;">
-              <th style="padding:8px;">Symbol</th><th style="padding:8px;">Live Price</th><th style="padding:8px;">Change %</th>
-              <th style="padding:8px;">VWAP</th><th style="padding:8px;">RSI 14</th><th style="padding:8px;">Target</th>
-              <th style="padding:8px;">Stop Loss</th><th style="padding:8px;">Signal</th>
-            </tr>
-          </thead>
-          <tbody>
-            ${rows.map(r => {
-              const col = r.chg >= 0 ? "#22c55e" : "#ef4444";
-              return `<tr onclick="localStorage.setItem('my_locked_chart','${r.symbol}');location.reload();" style="cursor:pointer;border-bottom:1px solid #1e2d45;">
-                <td style="padding:8px;font-weight:bold;">${r.symbol}</td>
-                <td style="padding:8px;">${Number(r.price).toFixed(2)}</td>
-                <td style="padding:8px;color:${col};">${r.chg >= 0 ? "+" : ""}${Number(r.chg).toFixed(2)}%</td>
-                <td style="padding:8px;">${Number(r.vwap).toFixed(2)}</td>
-                <td style="padding:8px;">${r.rsi}</td>
-                <td style="padding:8px;">${Number(r.target).toFixed(2)}</td>
-                <td style="padding:8px;">${Number(r.sl).toFixed(2)}</td>
-                <td style="padding:8px;color:#38bdf8;font-weight:bold;">${r.sig}</td>
-              </tr>`;
-            }).join("")}
-          </tbody>
-        </table>
-      </div>`;
-    }).join("");
-
-    const ledgerHtml = ledgerList.map(r => {
-      const col = r.pnl >= 0 ? "#22c55e" : "#ef4444";
-      return `<tr style="border-bottom:1px solid #1e2d45;">
-        <td style="padding:8px;">${r.date}</td>
-        <td style="padding:8px;font-weight:bold;">${r.stock}</td>
-        <td style="padding:8px;">${Number(r.entry).toFixed(2)}</td>
-        <td style="padding:8px;">${r.qty}</td>
-        <td style="padding:8px;">${Number(r.sl).toFixed(2)}</td>
-        <td style="padding:8px;">${Number(r.target).toFixed(2)}</td>
-        <td style="padding:8px;">${Number(r.current).toFixed(2)}</td>
-        <td style="padding:8px;color:#38bdf8;font-weight:bold;">${r.status}</td>
-        <td style="padding:8px;color:${col};font-weight:bold;">${r.pnl >= 0 ? "+" : ""}${Number(r.pnl).toFixed(2)}</td>
-      </tr>`;
-    }).join("");
-
-    const cardsHtml = `
-      <div class="card" style="background:#0f192b;border:1px solid #1e2d45;border-radius:8px;padding:14px;">
-        <div style="color:#94a3b8;font-size:12px;">India Paper P&L</div>
-        <div style="color:#22c55e;font-size:22px;font-weight:bold;margin-top:4px;">₹+5,789.65</div>
-      </div>
-      <div class="card" style="background:#0f192b;border:1px solid #1e2d45;border-radius:8px;padding:14px;">
-        <div style="color:#94a3b8;font-size:12px;">US / Crypto Paper P&L</div>
-        <div style="color:#22c55e;font-size:22px;font-weight:bold;margin-top:4px;">$+204.00</div>
-      </div>
-      <div class="card" style="background:#0f192b;border:1px solid #1e2d45;border-radius:8px;padding:14px;">
-        <div style="color:#94a3b8;font-size:12px;">Active Open Trades</div>
-        <div style="color:#fff;font-size:22px;font-weight:bold;margin-top:4px;">28</div>
-      </div>
-      <div class="card" style="background:#0f192b;border:1px solid #1e2d45;border-radius:8px;padding:14px;">
-        <div style="color:#94a3b8;font-size:12px;">Strategy Win Rate</div>
-        <div style="color:#fff;font-size:22px;font-weight:bold;margin-top:4px;">66.7%</div>
-      </div>`;
-
-    return {
-      updated: nowStr,
-      alert_text: "🔔 Live Alert Center: Monitoring 55 Top Assets | Open Trades: 28 | Last Sync: " + nowStr + " (24/7 Cloud Zero-Blink Active)",
-      cards_html: cardsHtml,
-      skills_html: skillsHtml,
-      ledger_html: ledgerHtml,
-      symbols: assetList.map(a => a.symbol),
-      def_sym: "IRFC.NS",
-      charts: charts,
-      beep: false
-    };
+  if (typeof window.fetchScriptData === "function") {
+    window.fetchScriptData();
   }
 
-  function applyTerminal() {
-    const payload = buildPayload(ASSETS, LEDGER_DATA);
-    const sc = document.getElementById("summaryCards");
-    if (sc) sc.innerHTML = payload.cards_html;
-    const ab = document.getElementById("alertBanner");
-    if (ab) {
-      const span = ab.querySelector("span, div") || ab;
-      if (ab.children.length === 0) ab.textContent = payload.alert_text;
-      else ab.firstElementChild.textContent = payload.alert_text;
-    }
-    if (typeof window.renderTerminal === "function") {
-      window.renderTerminal(payload);
-    }
-  }
-
-  // Override legacy fetchScriptData so it never overwrites with missing live_data.js
-  window.fetchScriptData = applyTerminal;
-  applyTerminal();
-
-  // Live 5-second price refresh from Yahoo Finance
+  // Update live prices every 5 seconds on top of the loaded tables
+  const SYMS = [
+    "IRFC.NS","RELIANCE.NS","TCS.NS","HDFCBANK.NS","INFY.NS","ICICIBANK.NS","LT.NS","SBIN.NS","BHARTIARTL.NS",
+    "NIFTYBEES.NS","BANKBEES.NS","GOLDBEES.NS","SILVERBEES.NS","BTC-USD","ETH-USD","SOL-USD","GC=F","SI=F","NVDA","AAPL","TSLA"
+  ];
   let ptr = 0;
+
   setInterval(async () => {
-    const sym = ASSETS[ptr % ASSETS.length].symbol;
-    ptr++;
-    try {
-      const u = `https://api.allorigins.win/raw?url=${encodeURIComponent("https://query1.finance.yahoo.com/v8/finance/chart/" + sym + "?interval=1m&range=1d")}`;
-      const r = await fetch(u, { cache: "no-store" });
-      if (!r.ok) return;
-      const d = await r.json();
-      const m = d.chart.result[0].meta;
-      const pr = Number(m.regularMarketPrice || 0);
-      const pv = Number(m.chartPreviousClose || pr);
-      const item = ASSETS.find(a => a.symbol === sym);
-      if (item && pr > 0) {
-        item.price = pr;
-        item.chg = pv ? (((pr - pv) / pv) * 100) : 0;
-        applyTerminal();
-      }
-    } catch (e) {}
+    const batch = [SYMS[ptr % SYMS.length], SYMS[(ptr + 1) % SYMS.length], SYMS[(ptr + 2) % SYMS.length]];
+    ptr += 3;
+    for (const sym of batch) {
+      try {
+        const target = `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(sym)}?interval=1m&range=1d`;
+        const proxy = `https://api.allorigins.win/raw?url=${encodeURIComponent(target)}`;
+        const res = await fetch(proxy, { cache: "no-store" });
+        if (!res.ok) continue;
+        const data = await res.json();
+        const meta = data.chart.result[0].meta;
+        const pr = Number(meta.regularMarketPrice || 0);
+        const pv = Number(meta.chartPreviousClose || pr);
+        const pc = pv ? (((pr - pv) / pv) * 100) : 0;
+        if (pr <= 0) continue;
+
+        document.querySelectorAll("tr").forEach(row => {
+          if (row.textContent.includes(sym)) {
+            const tds = row.querySelectorAll("td");
+            if (tds.length >= 3) {
+              tds[1].textContent = pr.toFixed(2);
+              tds[2].textContent = (pc >= 0 ? "+" : "") + pc.toFixed(2) + "%";
+              tds[2].style.color = pc >= 0 ? "#22c55e" : "#ef4444";
+            }
+          }
+        });
+      } catch (e) {}
+    }
   }, 5000);
 })();
 </script>
