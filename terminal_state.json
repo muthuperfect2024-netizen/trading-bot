@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-19 17:48 UTC",
+  "updated_at": "2026-12-19 18:17 UTC",
   "sections": {
     "nse": [
       {
@@ -464,22 +464,22 @@
     "crypto": [
       {
         "symbol": "BTC-USD",
-        "price": 47159.99,
-        "change_pct": 3.19,
-        "vwap": 46971.35,
-        "rsi": 60.0,
-        "target": 48810.59,
-        "sl": 46216.79,
+        "price": 46722.78,
+        "change_pct": 2.23,
+        "vwap": 46535.89,
+        "rsi": 57.6,
+        "target": 48358.08,
+        "sl": 45788.32,
         "signal": "STRONG BUY"
       },
       {
         "symbol": "ETH-USD",
-        "price": 1561.14,
-        "change_pct": 3.06,
-        "vwap": 1554.9,
-        "rsi": 59.6,
-        "target": 1615.78,
-        "sl": 1529.92,
+        "price": 1538.51,
+        "change_pct": 1.56,
+        "vwap": 1532.36,
+        "rsi": 55.9,
+        "target": 1592.36,
+        "sl": 1507.74,
         "signal": "STRONG BUY"
       },
       {
