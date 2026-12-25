@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-25 17:40 UTC",
+  "updated_at": "2026-12-25 18:21 UTC",
   "sections": {
     "nse": [
       {
@@ -464,60 +464,60 @@
     "crypto": [
       {
         "symbol": "BTC-USD",
-        "price": 49334.9,
-        "change_pct": 0.29,
-        "vwap": 49137.56,
-        "rsi": 52.7,
-        "target": 51061.62,
-        "sl": 48348.2,
-        "signal": "BUY"
+        "price": 49456.78,
+        "change_pct": 0.54,
+        "vwap": 49258.95,
+        "rsi": 53.4,
+        "target": 51187.77,
+        "sl": 48467.64,
+        "signal": "STRONG BUY"
       },
       {
         "symbol": "ETH-USD",
-        "price": 1568.45,
-        "change_pct": 0.54,
-        "vwap": 1562.18,
-        "rsi": 53.4,
-        "target": 1623.35,
-        "sl": 1537.08,
+        "price": 1574.42,
+        "change_pct": 0.92,
+        "vwap": 1568.12,
+        "rsi": 54.3,
+        "target": 1629.52,
+        "sl": 1542.93,
         "signal": "STRONG BUY"
       },
       {
         "symbol": "SOL-USD",
-        "price": 60.82,
-        "change_pct": -0.72,
-        "vwap": 60.58,
-        "rsi": 50.2,
-        "target": 62.95,
-        "sl": 59.6,
+        "price": 61.09,
+        "change_pct": -0.27,
+        "vwap": 60.85,
+        "rsi": 51.3,
+        "target": 63.23,
+        "sl": 59.87,
         "signal": "BUY"
       },
       {
         "symbol": "XRP-USD",
         "price": 0.81,
-        "change_pct": -0.38,
+        "change_pct": 0.15,
         "vwap": 0.81,
-        "rsi": 51.0,
+        "rsi": 52.4,
         "target": 0.84,
         "sl": 0.79,
         "signal": "BUY"
       },
       {
         "symbol": "BNB-USD",
-        "price": 464.58,
-        "change_pct": 0.26,
-        "vwap": 462.72,
-        "rsi": 52.6,
-        "target": 480.84,
-        "sl": 455.29,
-        "signal": "BUY"
+        "price": 466.0,
+        "change_pct": 0.57,
+        "vwap": 464.14,
+        "rsi": 53.4,
+        "target": 482.31,
+        "sl": 456.68,
+        "signal": "STRONG BUY"
       },
       {
         "symbol": "ADA-USD",
         "price": 0.13,
-        "change_pct": -1.62,
+        "change_pct": -1.38,
         "vwap": 0.13,
-        "rsi": 48.0,
+        "rsi": 48.5,
         "target": 0.13,
         "sl": 0.13,
         "signal": "BUY"
@@ -525,39 +525,39 @@
       {
         "symbol": "DOGE-USD",
         "price": 0.05,
-        "change_pct": -0.8,
+        "change_pct": -0.58,
         "vwap": 0.05,
-        "rsi": 50.0,
+        "rsi": 50.5,
         "target": 0.05,
         "sl": 0.05,
         "signal": "BUY"
       },
       {
         "symbol": "AVAX-USD",
-        "price": 5.89,
-        "change_pct": -1.44,
-        "vwap": 5.87,
-        "rsi": 48.4,
-        "target": 6.1,
-        "sl": 5.77,
+        "price": 5.92,
+        "change_pct": -1.02,
+        "vwap": 5.9,
+        "rsi": 49.5,
+        "target": 6.13,
+        "sl": 5.8,
         "signal": "BUY"
       },
       {
         "symbol": "LINK-USD",
-        "price": 7.81,
-        "change_pct": -1.67,
-        "vwap": 7.78,
-        "rsi": 47.8,
-        "target": 8.08,
-        "sl": 7.65,
+        "price": 7.83,
+        "change_pct": -1.33,
+        "vwap": 7.8,
+        "rsi": 48.7,
+        "target": 8.1,
+        "sl": 7.67,
         "signal": "BUY"
       },
       {
         "symbol": "DOT-USD",
         "price": 0.56,
-        "change_pct": 0.03,
+        "change_pct": -0.24,
         "vwap": 0.56,
-        "rsi": 52.1,
+        "rsi": 51.4,
         "target": 0.58,
         "sl": 0.55,
         "signal": "BUY"
