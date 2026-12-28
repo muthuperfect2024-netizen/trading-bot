@@ -64,36 +64,6 @@
   </div>
   <canvas id="priceChart" height="60"></canvas>
 </div>
-
-<!-- SEPARATE ETF & BONDS -->
-<div class="card" style="background:#0f192b;border:1px solid #1e2d45;border-radius:8px;padding:14px;margin-bottom:16px;">
-  <h2 style="color:#29b6f6;margin-top:0;">ETF Live Watchlist &amp; Paper Trades</h2>
-  <table style="width:100%;border-collapse:collapse;">
-    <thead><tr style="background:#1565c0;color:#fff;"><th>ETF Ticker</th><th>Live Price</th><th>Change %</th><th>VWAP</th><th>RSI 14</th><th>Target</th><th>Stop Loss</th><th>Signal</th></tr></thead>
-    <tbody>
-<tr><td>NIFTYBEES.NS</td><td>271.10</td><td style="color:#00e676">+0.82%</td><td>270.15</td><td>56.4</td><td>278.50</td><td>266.00</td><td>STRONG BUY</td></tr>
-<tr><td>BANKBEES.NS</td><td>523.50</td><td style="color:#00e676">+0.65%</td><td>521.80</td><td>54.8</td><td>536.00</td><td>515.00</td><td>BUY</td></tr>
-<tr><td>GOLDBEES.NS</td><td>65.05</td><td style="color:#00e676">+1.12%</td><td>64.70</td><td>61.2</td><td>67.20</td><td>63.80</td><td>STRONG BUY</td></tr>
-<tr><td>SILVERBEES.NS</td><td>89.90</td><td style="color:#00e676">+0.94%</td><td>89.30</td><td>58.9</td><td>93.00</td><td>87.90</td><td>STRONG BUY</td></tr>
-<tr><td>SPY</td><td>602.40</td><td style="color:#00e676">+0.54%</td><td>600.90</td><td>55.1</td><td>615.00</td><td>594.00</td><td>BUY</td></tr>
-</tbody>
-  </table>
-</div>
-
-<div class="card" style="background:#0f192b;border:1px solid #1e2d45;border-radius:8px;padding:14px;margin-bottom:16px;">
-  <h2 style="color:#29b6f6;margin-top:0;">Bonds &amp; G-Sec Watchlist &amp; Paper Trades</h2>
-  <table style="width:100%;border-collapse:collapse;">
-    <thead><tr style="background:#1565c0;color:#fff;"><th>Bond Ticker</th><th>Live Price</th><th>Change %</th><th>VWAP</th><th>RSI 14</th><th>Target</th><th>Stop Loss</th><th>Signal</th></tr></thead>
-    <tbody>
-<tr><td>LIQUIDBEES.NS</td><td>1000.55</td><td style="color:#00e676">+0.02%</td><td>1000.40</td><td>52.0</td><td>1002.00</td><td>999.50</td><td>YIELD ACTIVE (6.45%)</td></tr>
-<tr><td>GILT5YBEES.NS</td><td>58.65</td><td style="color:#00e676">+0.38%</td><td>58.50</td><td>57.3</td><td>60.20</td><td>57.90</td><td>BUY (6.85% G-Sec)</td></tr>
-<tr><td>EBBETF0430.NS</td><td>1419.80</td><td style="color:#00e676">+0.45%</td><td>1417.50</td><td>59.1</td><td>1445.00</td><td>1405.00</td><td>BUY (7.25% YTM)</td></tr>
-<tr><td>TLT</td><td>92.15</td><td style="color:#00e676">+0.71%</td><td>91.85</td><td>54.6</td><td>95.00</td><td>90.20</td><td>BUY (4.45% Yield)</td></tr>
-<tr><td>SGOV</td><td>100.68</td><td style="color:#00e676">+0.04%</td><td>100.60</td><td>51.5</td><td>101.10</td><td>100.20</td><td>YIELD ACTIVE (4.60%)</td></tr>
-</tbody>
-  </table>
-</div>
-<!-- END SEPARATE ETF & BONDS -->
 <div id="tablesArea" class="no-print"></div>
 
 <h2 id="ledgerHeading">Live Paper Trading Ledger & P&L (Last 30 Days)</h2>
@@ -322,198 +292,255 @@ function fetchScriptData() {
   document.body.appendChild(sc);
 }
 window.onload = function() { fetchScriptData(); setInterval(fetchScriptData, 5000); };
-</script>
+</script><!-- PRO_1MONTH_PDF_START -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
 <script>
-// Manual Stock Selection -> Instant Paper Trade Entry + Live P&L + Mobile ntfy Alert
-(function () {
-  if (typeof window.fetchScriptData === "function") {
-    window.fetchScriptData();
-  }
+const ARCHIVE_30_DAYS = [{"symbol": "TCS.BO", "entry": 2660.0, "qty": 7, "sl": 2620.1, "target": 2689.26, "time": "23:00:35", "date": "2026-12-08", "invested_amount": 18620.0}, {"symbol": "TCS.NS", "entry": 2658.0, "qty": 6, "sl": 2618.13, "target": 2687.24, "time": "23:00:35", "date": "2026-12-08", "invested_amount": 15948.0}, {"symbol": "TECHM.NS", "entry": 962.0, "qty": 13, "sl": 947.57, "target": 972.58, "time": "23:00:35", "date": "2026-12-08", "invested_amount": 12506.0}];
+const TODAY_STR = "2026-12-28";
 
-  const NTFY_URL = "https://ntfy.sh/Start_Trading_Bot0526";
-  const STORAGE_KEY = "muthu_manual_paper_trades_v1";
-  let myTrades = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
-
-  function sendNtfy(title, msg) {
-    fetch(NTFY_URL, {
-      method: "POST",
-      headers: { "Title": title },
-      body: msg
-    }).catch(() => {});
-  }
-
-  function getToday() {
-    return new Date().toISOString().slice(0, 10);
-  }
-
-  function renderMyTrades() {
-    const tables = document.querySelectorAll("table");
-    let ledgerBody = null;
-    tables.forEach(t => {
-      if (t.textContent.includes("Invest Date") && t.textContent.includes("Profit / Loss")) {
-        ledgerBody = t.querySelector("tbody") || t;
-      }
-    });
-    if (!ledgerBody) return;
-
-    ledgerBody.querySelectorAll("tr.manual-trade-row").forEach(el => el.remove());
-
-    myTrades.forEach((tr, idx) => {
-      const diff = (tr.current - tr.entry) * tr.qty;
-      const col = diff >= 0 ? "#4ade80" : "#f87171";
-      const row = document.createElement("tr");
-      row.className = "manual-trade-row";
-      row.style.background = "#132238";
-      row.innerHTML = `
-        <td>${tr.date}</td>
-        <td><b>${tr.symbol}</b> <span style="font-size:11px;color:#38bdf8;">(Selected)</span></td>
-        <td>${tr.entry.toFixed(2)}</td>
-        <td>${tr.qty}</td>
-        <td>${tr.sl.toFixed(2)}</td>
-        <td>${tr.target.toFixed(2)}</td>
-        <td style="font-weight:bold;">${tr.current.toFixed(2)}</td>
-        <td style="color:${tr.status === 'TARGET HIT' ? '#4ade80' : (tr.status === 'SL HIT' ? '#f87171' : '#facc15')};font-weight:bold;">${tr.status}</td>
-        <td style="color:${col};font-weight:bold;">
-          ${diff >= 0 ? "+" : ""}${diff.toFixed(2)}
-          <button onclick="window.removePaperTrade(${idx})" style="margin-left:8px;background:#dc2626;color:#fff;border:none;border-radius:4px;padding:2px 6px;cursor:pointer;font-size:11px;">X</button>
-        </td>
-      `;
-      ledgerBody.prepend(row);
-    });
-  }
-
-  window.removePaperTrade = function (idx) {
-    myTrades.splice(idx, 1);
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(myTrades));
-    renderMyTrades();
-  };
-
-  window.addManualPaperTrade = function (symbol, price, target, sl) {
-    const p = Number(price);
-    if (!p || p <= 0) return;
-    const isIndian = symbol.endsWith(".NS") || symbol.endsWith(".BO");
-    const cap = isIndian ? 10000 : 500;
-    const qty = Math.max(1, Math.floor(cap / p));
-    const tgt = Number(target) > 0 ? Number(target) : Number((p * 1.02).toFixed(2));
-    const stop = Number(sl) > 0 ? Number(sl) : Number((p * 0.99).toFixed(2));
-
-    const trade = {
-      date: getToday(),
-      symbol: symbol,
-      entry: p,
-      qty: qty,
-      sl: stop,
-      target: tgt,
-      current: p,
-      status: "OPEN",
-      alerted: false
-    };
-
-    myTrades.unshift(trade);
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(myTrades));
-    renderMyTrades();
-
-    sendNtfy("New Paper Trade Selected", `${symbol} BUY @ ${p.toFixed(2)} | Qty: ${qty} | Target: ${tgt.toFixed(2)} | SL: ${stop.toFixed(2)}`);
-
-    // Show quick confirmation toast on screen
-    const toast = document.createElement("div");
-    toast.textContent = `✅ Added ${symbol} @ ${p.toFixed(2)} to Paper Trading Ledger!`;
-    toast.style.cssText = "position:fixed;bottom:20px;right:20px;background:#16a34a;color:#fff;padding:12px 18px;border-radius:8px;font-weight:bold;z-index:9999;box-shadow:0 4px 12px rgba(0,0,0,0.4);";
-    document.body.appendChild(toast);
-    setTimeout(() => toast.remove(), 3000);
-  };
-
-  // Attach click listener to all Watchlist table rows
-  function attachRowClicks() {
-    document.querySelectorAll("table tr").forEach(row => {
-      if (row.dataset.boundClick) return;
-      const tds = row.querySelectorAll("td");
-      if (tds.length < 3) return;
-      if (row.closest("table")?.textContent.includes("Invest Date")) return;
-
-      row.dataset.boundClick = "1";
-      row.style.cursor = "pointer";
-      row.title = "Click to Select Stock for Paper Trade";
-
-      row.addEventListener("click", () => {
-        const texts = Array.from(tds).map(td => td.textContent.replace(/[₹$,]/g, "").trim());
-        const sym = texts.find(t => /^[A-Z0-9.\-=]{2,16}$/.test(t) && !/^\d+$/.test(t));
-        const nums = texts.map(t => parseFloat(t)).filter(n => !isNaN(n) && n > 0);
-        if (sym && nums.length >= 1) {
-          const price = nums[0];
-          const target = nums.find(n => n > price * 1.005 && n < price * 1.25) || (price * 1.02);
-          const sl = nums.find(n => n < price * 0.995 && n > price * 0.75) || (price * 0.99);
-          window.addManualPaperTrade(sym, price, target, sl);
-        }
-      });
-    });
-  }
-
-  setTimeout(() => {
-    attachRowClicks();
-    renderMyTrades();
-  }, 1200);
-
-  // 5-Second Live Price Polling for both Watchlists and Selected Paper Trades
-  setInterval(async () => {
-    attachRowClicks();
-    const activeSyms = [...new Set([
-      ...myTrades.filter(t => t.status === "OPEN").map(t => t.symbol),
-      "IRFC.NS","RELIANCE.NS","TCS.NS","HDFCBANK.NS","INFY.NS","ICICIBANK.NS","LT.NS","SBIN.NS","BHARTIARTL.NS",
-      "NIFTYBEES.NS","BANKBEES.NS","GOLDBEES.NS","BTC-USD","ETH-USD","GC=F","NVDA","AAPL","TSLA"
-    ])];
-
-    for (const sym of activeSyms.slice(0, 8)) {
-      try {
-        const targetUrl = `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(sym)}?interval=1m&range=1d`;
-        const proxy = `https://api.allorigins.win/raw?url=${encodeURIComponent(targetUrl)}`;
-        const res = await fetch(proxy, { cache: "no-store" });
-        if (!res.ok) continue;
-        const data = await res.json();
-        const meta = data.chart.result[0].meta;
-        const pr = Number(meta.regularMarketPrice || 0);
-        const pv = Number(meta.chartPreviousClose || pr);
-        const pc = pv ? (((pr - pv) / pv) * 100) : 0;
-        if (pr <= 0) continue;
-
-        // Update Watchlist table prices
-        document.querySelectorAll("table tr").forEach(row => {
-          if (row.classList.contains("manual-trade-row")) return;
-          if (row.textContent.includes(sym)) {
-            const tds = row.querySelectorAll("td");
-            const priceIdx = tds[0]?.textContent.trim().startsWith("#") ? 2 : 1;
-            if (tds.length > priceIdx + 1) {
-              tds[priceIdx].textContent = pr.toFixed(2);
-              tds[priceIdx + 1].textContent = (pc >= 0 ? "+" : "") + pc.toFixed(2) + "%";
-              tds[priceIdx + 1].style.color = pc >= 0 ? "#4ade80" : "#f87171";
-            }
-          }
-        });
-
-        // Update Manual Selected Paper Trades + Check Target / Stop Loss
-        let changed = false;
-        myTrades.forEach(tr => {
-          if (tr.symbol === sym && tr.status === "OPEN") {
-            tr.current = pr;
-            changed = true;
-            if (pr >= tr.target && !tr.alerted) {
-              tr.status = "TARGET HIT";
-              tr.alerted = true;
-              sendNtfy("TARGET HIT! Profit Booked", `${sym} hit target ${tr.target.toFixed(2)} (Live: ${pr.toFixed(2)})`);
-            } else if (pr <= tr.sl && !tr.alerted) {
-              tr.status = "SL HIT";
-              tr.alerted = true;
-              sendNtfy("STOP LOSS HIT!", `${sym} hit SL ${tr.sl.toFixed(2)} (Live: ${pr.toFixed(2)})`);
-            }
-          }
-        });
-        if (changed) {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(myTrades));
-          renderMyTrades();
-        }
-      } catch (e) {}
+function getLedgerTable() {
+  const tables = document.querySelectorAll('table');
+  for (const t of tables) {
+    if ((t.innerText.includes('Stop Loss') || t.innerText.includes('SL / Target')) && t.innerText.includes('Status')) {
+      return t;
     }
-  }, 5000);
-})();
+  }
+  return null;
+}
+
+function getRowDate(r) {
+  const cand = r.date || r.Date || r.invest_date || r.entry_date || r.timestamp || r.time || '';
+  if (typeof cand === 'string' && cand.length >= 10 && cand[4] === '-') return cand.slice(0, 10);
+  return TODAY_STR;
+}
+
+function populateLedgerWithInvestmentDetails() {
+  const ledgerTable = getLedgerTable();
+  if (!ledgerTable) return;
+
+  // Update Table Header to include Invest Date, Stock, Buy Price, Qty, Invested Amount, Current, SL/Target, Status, Profit/Loss
+  const thead = ledgerTable.querySelector('thead');
+  if (thead) {
+    thead.innerHTML = `<tr>
+      <th>Invest Date</th>
+      <th>Stock</th>
+      <th>Buy Price</th>
+      <th>Qty</th>
+      <th>Invested Amount</th>
+      <th>Current Price</th>
+      <th>SL / Target</th>
+      <th>Status</th>
+      <th>Profit / Loss</th>
+    </tr>`;
+  }
+
+  const tbody = ledgerTable.querySelector('tbody');
+  if (!tbody) return;
+
+  // Use ARCHIVE_30_DAYS if available; otherwise read existing visible rows and enrich them with date & invested amount
+  let sourceRows = ARCHIVE_30_DAYS;
+  if (!sourceRows || sourceRows.length === 0) {
+    sourceRows = Array.from(tbody.querySelectorAll('tr')).map(tr => {
+      const tds = Array.from(tr.querySelectorAll('td')).map(td => td.innerText.trim());
+      if (tds.length >= 9) {
+        return {
+          date: (tds[0] && tds[0].length >= 10) ? tds[0].slice(0, 10) : TODAY_STR,
+          symbol: tds[1],
+          entry: parseFloat(tds[2].replace(/[^0-9.-]+/g, '')) || 0,
+          qty: parseInt(tds[3].replace(/[^0-9]+/g, '')) || 1,
+          stop_loss: parseFloat(tds[4].replace(/[^0-9.-]+/g, '')) || 0,
+          target: parseFloat(tds[5].replace(/[^0-9.-]+/g, '')) || 0,
+          current: parseFloat(tds[6].replace(/[^0-9.-]+/g, '')) || 0,
+          status: tds[7],
+          pnl: parseFloat(tds[8].replace(/[^0-9.-]+/g, '')) || 0
+        };
+      }
+      return null;
+    }).filter(Boolean);
+  }
+
+  if (sourceRows.length === 0) return;
+
+  let rowsHtml = '';
+  sourceRows.forEach(r => {
+    const dt = getRowDate(r);
+    const sym = r.symbol || r.Symbol || '';
+    const isUS = !(sym.endsWith('.NS') || sym.endsWith('.BO'));
+    const curSym = isUS ? '$' : '₹';
+
+    const entry = Number(r.entry || r.Entry || 0);
+    const qty = Number(r.qty || r.Qty || 1);
+    const invAmt = entry * qty;
+    const sl = Number(r.stop_loss || r['Stop Loss'] || r.sl || 0);
+    const tgt = Number(r.target || r.Target || 0);
+    const curr = Number(r.current || r.Current || entry);
+    const st = r.status || r.Status || 'OPEN';
+    const pnl = Number(r.pnl || r['P&L'] || 0);
+    const pnlStr = (pnl >= 0 ? '+' : '-') + curSym + Math.abs(pnl).toFixed(2);
+
+    const isWin = st.toUpperCase().includes('WIN') || st.toUpperCase().includes('TARGET');
+    const isLoss = st.toUpperCase().includes('LOSS') || st.toUpperCase().includes('SL');
+    const stColor = isWin ? '#10b981' : (isLoss ? '#f43f5e' : '#f59e0b');
+    const pnlColor = pnl > 0 ? '#10b981' : (pnl < 0 ? '#f43f5e' : '#10b981');
+
+    rowsHtml += `<tr>
+      <td>${dt}</td>
+      <td><strong>${sym}</strong></td>
+      <td>${curSym}${entry.toFixed(2)}</td>
+      <td>${qty}</td>
+      <td style="color:#38bdf8;font-weight:bold;">${curSym}${invAmt.toFixed(2)}</td>
+      <td>${curSym}${curr.toFixed(2)}</td>
+      <td>${curSym}${sl.toFixed(1)} / ${curSym}${tgt.toFixed(1)}</td>
+      <td style="color:${stColor};font-weight:bold;">${st}</td>
+      <td style="color:${pnlColor};font-weight:bold;">${pnlStr}</td>
+    </tr>`;
+  });
+  tbody.innerHTML = rowsHtml;
+}
+
+function downloadSelectedDatePDF() {
+  const picker = document.getElementById('ledger-date-picker');
+  const selectedDate = picker ? picker.value : 'ALL';
+  const ledgerTable = getLedgerTable();
+  if (!ledgerTable) { alert('Ledger table not found!'); return; }
+
+  const rows = Array.from(ledgerTable.querySelectorAll('tr'));
+  const headers = ['Invest Date', 'Stock', 'Buy Price', 'Qty', 'Invested Amount', 'Current Price', 'SL / Target', 'Status', 'Profit / Loss'];
+  const bodyRows = [];
+  let totalInvested = 0;
+  let netPnl = 0;
+
+  rows.slice(1).forEach(tr => {
+    const cells = Array.from(tr.querySelectorAll('td')).map(td => td.innerText.trim());
+    if (cells.length >= 9) {
+      if (selectedDate === 'ALL' || cells[0] === selectedDate) {
+        const cleanCells = cells.map(c => c.replace(/₹/g, 'Rs.'));
+        bodyRows.push(cleanCells);
+
+        const invVal = parseFloat(cells[4].replace(/[^0-9.-]+/g, ''));
+        if (!isNaN(invVal)) totalInvested += invVal;
+
+        const pnlVal = parseFloat(cells[8].replace(/[^0-9.-]+/g, ''));
+        if (!isNaN(pnlVal)) netPnl += pnlVal;
+      }
+    }
+  });
+
+  if (bodyRows.length === 0) {
+    alert('No trades recorded on ' + selectedDate);
+    return;
+  }
+
+  bodyRows.push([
+    '', '', '', 'TOTAL:',
+    totalInvested.toFixed(2),
+    '', '',
+    'NET PROFIT/LOSS:',
+    (netPnl >= 0 ? '+' : '') + netPnl.toFixed(2)
+  ]);
+
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a4' });
+
+  doc.setFillColor(15, 29, 54);
+  doc.rect(0, 0, 297, 20, 'F');
+  doc.setTextColor(255, 255, 255);
+  doc.setFontSize(14);
+  const titleLabel = selectedDate === 'ALL' ? '1-Month (Last 30 Days)' : selectedDate;
+  doc.text('Investment & Profit/Loss Report - ' + titleLabel, 14, 13);
+
+  doc.autoTable({
+    head: [headers],
+    body: bodyRows,
+    startY: 25,
+    theme: 'grid',
+    headStyles: { fillColor: [24, 43, 77], textColor: [255, 255, 255], fontStyle: 'bold' },
+    styles: { fontSize: 9, halign: 'center' },
+    didParseCell: function(data) {
+      if (data.section === 'body') {
+        const rowStatus = String(data.row.raw[7] || '').toUpperCase();
+        if (rowStatus.includes('WIN') || rowStatus.includes('TARGET')) {
+          data.cell.styles.fillColor = [220, 252, 231];
+          data.cell.styles.textColor = [21, 128, 61];
+        } else if (rowStatus.includes('LOSS') || rowStatus.includes('SL')) {
+          data.cell.styles.fillColor = [254, 226, 226];
+          data.cell.styles.textColor = [185, 28, 28];
+        } else if (rowStatus.includes('NET PROFIT')) {
+          data.cell.styles.fillColor = [15, 29, 54];
+          data.cell.styles.textColor = [255, 255, 255];
+          data.cell.styles.fontStyle = 'bold';
+        }
+      }
+    }
+  });
+
+  const fileName = selectedDate === 'ALL'
+    ? 'Investment_Profit_1Month_Report.pdf'
+    : 'Investment_Profit_Report_' + selectedDate + '.pdf';
+  doc.save(fileName);
+}
+
+function setupLedgerControls() {
+  populateLedgerWithInvestmentDetails();
+  const ledgerTable = getLedgerTable();
+  if (!ledgerTable) return;
+
+  // Gather dates from archive + visible table rows
+  let dateSet = new Set(ARCHIVE_30_DAYS.map(r => getRowDate(r)).filter(Boolean));
+  Array.from(ledgerTable.querySelectorAll('tbody tr')).forEach(tr => {
+    const td = tr.querySelector('td');
+    if (td && td.innerText.trim().match(/^\d{4}-\d{2}-\d{2}/)) {
+      dateSet.add(td.innerText.trim().slice(0, 10));
+    }
+  });
+  if (dateSet.size === 0) dateSet.add(TODAY_STR);
+  const dates = [...dateSet].sort().reverse();
+
+  let bar = document.getElementById('ledger-export-bar');
+  if (!bar) {
+    bar = document.createElement('div');
+    bar.id = 'ledger-export-bar';
+    bar.style.cssText = 'display:flex; align-items:center; gap:10px; margin:10px 0 12px 0; padding:10px 14px; background:#0f1d36; border:1px solid #1e325c; border-radius:8px;';
+
+    const lbl = document.createElement('span');
+    lbl.innerText = 'Select Date for PDF Report:';
+    lbl.style.cssText = 'color:#7dd3fc; font-weight:bold; font-size:13.5px;';
+
+    const sel = document.createElement('select');
+    sel.id = 'ledger-date-picker';
+    sel.style.cssText = 'background:#091224; color:#38bdf8; border:1px solid #38bdf8; padding:6px 12px; border-radius:6px; font-weight:bold; font-size:13px; cursor:pointer;';
+
+    const btn = document.createElement('button');
+    btn.innerText = '⬇ Download Selected Date PDF (.pdf)';
+    btn.style.cssText = 'background:#f43f5e; color:#ffffff; border:none; padding:7px 16px; border-radius:6px; font-weight:bold; cursor:pointer; font-size:13px;';
+    btn.onclick = downloadSelectedDatePDF;
+
+    bar.appendChild(lbl);
+    bar.appendChild(sel);
+    bar.appendChild(btn);
+    ledgerTable.parentNode.insertBefore(bar, ledgerTable);
+  }
+
+  const sel = document.getElementById('ledger-date-picker');
+  const prevVal = sel.value;
+  sel.innerHTML = '';
+  dates.forEach(d => {
+    const opt = document.createElement('option');
+    opt.value = d;
+    opt.text = 'Date: ' + d;
+    sel.appendChild(opt);
+  });
+  const allOpt = document.createElement('option');
+  allOpt.value = 'ALL';
+  allOpt.text = 'All 1-Month (Last 30 Days)';
+  sel.appendChild(allOpt);
+  if (prevVal && [...sel.options].some(o => o.value === prevVal)) {
+    sel.value = prevVal;
+  }
+}
+
+window.addEventListener('DOMContentLoaded', setupLedgerControls);
+setInterval(setupLedgerControls, 1500);
 </script>
-</body></html>
+<!-- PRO_1MONTH_PDF_END --></body></html>
