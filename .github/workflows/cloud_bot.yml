@@ -82,7 +82,6 @@ jobs:
                       symbols.append(s)
                   total_assets += 1
                   base_t = int(now_ist.timestamp())
-                  dates = [now_ist.strftime("%m-%d")]
                   close_arr = [round(p*0.985,2), round(p*0.99,2), round(p*0.995,2), p]
                   sma_arr = [round(p*0.982,2), round(p*0.986,2), round(p*0.99,2), round(p*0.992,2)]
                   d_labels = ["D-3","D-2","D-1","LIVE"]
@@ -93,7 +92,7 @@ jobs:
                       {"time": base_t, "open": round(p*0.995,2), "high": round(p*1.005,2), "low": round(p*0.992,2), "close": p}
                   ]
                   sma_line = [{"time": x["time"], "value": round(x["close"]*0.995,2)} for x in candles]
-                  volumes = [{"time": x["time"], "value": 100000} for x in candles]
+                  volumes = []
                   charts[s] = {"dates": d_labels, "close": close_arr, "sma20": sma_arr, "candles": candles, "sma_line": sma_line, "volumes": volumes, "currency": sym_cur, "curr": p, "rsi": rsi, "signal": sig, "target": tgt, "sl": sl}
               tables_html += f"<h2>{title}</h2><table><thead><tr><th>Symbol</th><th>Live Price</th><th>Change %</th><th>VWAP</th><th>RSI</th><th>Target</th><th>Stop Loss</th><th>Signal</th></tr></thead><tbody>{rows_html}</tbody></table>"
 
