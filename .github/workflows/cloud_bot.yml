@@ -81,6 +81,12 @@ jobs:
           with open("learned_topics.json", "w", encoding="utf-8") as f:
               json.dump(topics, f, indent=2)
 
+          with open("live_data.js", "w", encoding="utf-8") as f:
+              f.write("window.LIVE_DATA = " + json.dumps(out) + ";\n")
+
+          with open("live_data.json", "w", encoding="utf-8") as f:
+              json.dump(out, f, indent=2)
+
           if topics:
               try:
                   msg = f"Latest Varsity Topic: {topics[0]['title']}".encode("utf-8")
@@ -94,6 +100,6 @@ jobs:
         run: |
           git config user.name "TradingBotCloud"
           git config user.email "bot@users.noreply.github.com"
-          git add terminal_state.json learned_topics.json
+          git add live_data.js live_data.json terminal_state.json learned_topics.json
           git commit -m "Auto-update live market & Varsity topics" || exit 0
           git push
